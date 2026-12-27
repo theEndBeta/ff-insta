@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Save for Instapaper",
+  "version": "1.0.0",
+  "description": "Save the current page to Instapaper, with folder, tag, and URL-rule support.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "save-for-instapaper@example.com",
+      "strict_min_version": "121.0"
+    }
+  },
+  "permissions": ["tabs", "storage", "alarms", "unlimitedStorage"],
+  "host_permissions": ["https://www.instapaper.com/*"],
+  "background": {
+    "scripts": ["src/background/index.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Save to Instapaper",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  }
+}
