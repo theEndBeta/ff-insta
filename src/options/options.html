@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save for Instapaper — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="page-header">
+      <h1>Save for Instapaper</h1>
+      <p class="subtitle">Connection, URL rules, save defaults, and library sync.</p>
+    </header>
+
+    <div id="banner" class="banner hidden" role="alert"></div>
+
+    <section class="card">
+      <h2>Connection</h2>
+      <div id="connected-view" class="hidden">
+        <p>Connected as <strong id="account-username"></strong> <span id="account-plan" class="badge hidden">Premium</span></p>
+        <div class="actions">
+          <button id="disconnect-button" class="btn" type="button">Disconnect</button>
+        </div>
+      </div>
+      <div id="disconnected-view" class="hidden">
+        <p>Paste a personal access token from your Instapaper application. The token is stored locally in this extension and only sent to www.instapaper.com.</p>
+        <label class="field">
+          <span>Access token</span>
+          <input id="token-input" type="password" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="actions">
+          <button id="connect-button" class="btn primary" type="button">Connect</button>
+        </div>
+        <details class="help">
+          <summary>How do I get a token?</summary>
+          <ol>
+            <li>Open <a href="https://www.instapaper.com/developers/applications/create" target="_blank" rel="noopener noreferrer">Create an application</a> on Instapaper and register an app. While the app is in Owner Only mode it works for the account that registered it.</li>
+            <li>Open the application on the Instapaper Applications page and choose <strong>Generate access token</strong>.</li>
+            <li>Copy the token (it is shown only once) and paste it above.</li>
+          </ol>
+          <p class="muted">Access tokens do not expire. Regenerating or revoking the token on Instapaper invalidates it here too.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>URL rules</h2>
+      <p class="muted">Rules pre-select tags when the current page URL matches. All matching rules contribute tags; when two rules use the same tag, the earlier rule's spelling wins. Rules only pre-select tags in the popup — saving always requires clicking the button.</p>
+      <div id="rules-list" class="rules-list"></div>
+      <div class="actions">
+        <button id="add-rule-button" class="btn" type="button">Add rule</button>
+      </div>
+      <div class="preview">
+        <h3>Preview</h3>
+        <div class="preview-row">
+          <input id="preview-url" type="text" placeholder="https://example.com/article" autocomplete="off" spellcheck="false">
+          <button id="preview-button" class="btn" type="button">Test</button>
+        </div>
+        <p id="preview-result" class="muted">Enter a URL to test which rules match.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Save defaults</h2>
+      <label class="field">
+        <span>Default folder</span>
+        <select id="default-folder"></select>
+      </label>
+      <label class="field">
+        <span>Default tags</span>
+        <input id="default-tags" type="text" placeholder="comma, separated" autocomplete="off">
+      </label>
+      <label class="check">
+        <input id="archive-on-save" type="checkbox">
+        <span>Save directly to the archive (when no folder is chosen)</span>
+      </label>
+      <div class="actions">
+        <button id="save-settings-button" class="btn primary" type="button">Save settings</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Library index</h2>
+      <p class="muted">Instapaper's API has no URL lookup, so the extension keeps a local URL→bookmark index. It is built once and then refreshed every 30 minutes, and whenever the popup opens while it is stale.</p>
+      <p id="sync-status" class="status-line"></p>
+      <div class="actions">
+        <button id="sync-now-button" class="btn" type="button">Sync now</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

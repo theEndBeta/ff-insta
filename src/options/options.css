@@ -1,0 +1,279 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1b1b1f;
+  --muted: #5c5c66;
+  --border: #d9d9e0;
+  --panel: #f6f6f8;
+  --accent: #e8612c;
+  --accent-fg: #ffffff;
+  --danger: #c62828;
+  --success-bg: #e8f5e9;
+  --success-fg: #1b5e20;
+  --banner-bg: #fdecea;
+  --banner-fg: #8e1b1b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1f24;
+    --fg: #f0f0f3;
+    --muted: #a4a4b0;
+    --border: #3a3a44;
+    --panel: #292930;
+    --accent: #f07a48;
+    --accent-fg: #1b1b1f;
+    --danger: #ef5350;
+    --success-bg: #1e3524;
+    --success-fg: #a5d6a7;
+    --banner-bg: #3d2020;
+    --banner-fg: #ffb4b4;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.card p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.banner {
+  border-radius: 8px;
+  padding: 10px 12px;
+  line-height: 1.4;
+  background: var(--banner-bg);
+  color: var(--banner-fg);
+}
+
+.banner.success {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+  width: 100%;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  font: inherit;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.btn.small {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.btn.danger-text {
+  border-color: transparent;
+  background: transparent;
+  color: var(--danger);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rule-row {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rule-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rule-top select {
+  width: auto;
+}
+
+.rule-order {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.rule-error {
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.preview {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.preview-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.preview-row input {
+  flex: 1;
+}
+
+.status-line {
+  font-size: 13px;
+}
+
+.help {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.help summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.help ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.help li {
+  margin-bottom: 4px;
+}
+
+a {
+  color: var(--accent);
+}

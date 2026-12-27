@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save to Instapaper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main id="app">
+    <header class="header">
+      <h1>Instapaper</h1>
+      <span id="account" class="account"></span>
+    </header>
+
+    <div id="banner" class="banner hidden" role="alert"></div>
+
+    <section id="loading" class="panel">Checking page…</section>
+
+    <section id="disconnected" class="panel hidden">
+      <p>Connect your Instapaper account to save pages.</p>
+      <div class="actions">
+        <button id="open-options" class="btn primary" type="button">Open settings</button>
+      </div>
+    </section>
+
+    <section id="unsavable" class="panel hidden">
+      <p id="unsavable-text">This page can't be saved to Instapaper.</p>
+    </section>
+
+    <section id="save-view" class="panel hidden">
+      <p id="save-page-title" class="page-title"></p>
+      <label class="field">
+        <span>Folder</span>
+        <select id="folder-select"></select>
+      </label>
+      <label class="field">
+        <span>Tags</span>
+        <input id="tags-input" type="text" list="tags-datalist" placeholder="comma, separated" autocomplete="off">
+        <datalist id="tags-datalist"></datalist>
+      </label>
+      <p id="rule-hint" class="hint hidden"></p>
+      <div class="actions">
+        <button id="save-button" class="btn primary" type="button">Save to Instapaper</button>
+      </div>
+    </section>
+
+    <section id="saved-view" class="panel hidden">
+      <p id="saved-status" class="status-line"></p>
+      <p id="matched-title" class="matched-title"></p>
+      <p id="fuzzy-warning" class="warning hidden">
+        Matched after ignoring tracking parameters and the #fragment — check the title matches.
+      </p>
+      <div class="actions">
+        <button id="remove-button" class="btn" type="button">Remove</button>
+        <button id="restore-button" class="btn hidden" type="button">Restore to reading list</button>
+      </div>
+      <div id="confirm-panel" class="confirm hidden">
+        <p id="confirm-text"></p>
+        <div class="actions">
+          <button id="confirm-archive" class="btn primary" type="button">Archive</button>
+          <button id="confirm-delete" class="btn danger" type="button">Delete permanently</button>
+          <button id="confirm-cancel" class="btn" type="button">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <footer id="footer" class="footer"></footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
